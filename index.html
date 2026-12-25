@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisey Christmas Overlay</title>
+
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            overflow: hidden;
+            background: transparent !important;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            background: transparent !important;
+            border: none;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <video
+        id="logo"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback>
+        <source
+            src="./Nisey-Christmas-Transparent.webm?v=2"
+            type="video/webm">
+    </video>
+
+    <script>
+        const video = document.getElementById("logo");
+
+        video.muted = true;
+        video.loop = true;
+        video.playbackRate = 1;
+
+        video.addEventListener("canplay", () => {
+            video.play().catch(() => {});
+        });
+
+        video.play().catch(() => {});
+    </script>
+</body>
+</html>
